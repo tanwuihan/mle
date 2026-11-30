@@ -35,7 +35,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, default=Path("data/feed.jsonl"))
     port = os.environ.get("RABBITMQ_PORT", "5672")
-    parser.add_argument("--url", default=os.environ.get("RABBITMQ_URL", f"amqp://guest:guest@localhost:{port}/"))
+    parser.add_argument("--url", default=os.environ.get("RABBITMQ_URL", f"amqp://guest:guest@127.0.0.1:{port}/"))
     args = parser.parse_args()
     feed: Path = args.file
     url: str = args.url

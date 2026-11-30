@@ -2,7 +2,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 default: setup
 
-# Install the producer's dependencies.
+# Install the project's locked dependencies.
 setup:
     uv sync --locked
 
@@ -16,4 +16,17 @@ down:
 
 # Replay the registry feed onto the company-events queue.
 publish:
-    uv run python -m producer.publish
+    uv run --locked python -m producer.publish
+
+# Create the database schema.
+init:
+    uv run --locked python -m recommender.db
+
+consume:
+    uv run --locked python -m recommender.consumer
+
+serve:
+    uv run --locked python -m uvicorn recommender.api:app
+
+test:
+    uv run --locked python -m pytest
